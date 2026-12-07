@@ -36,7 +36,7 @@ jobs:
             --no-config-discovery
 
       - name: Upload signed XPI as artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: signed-xpi
           path: web-ext-artifacts/*.xpi

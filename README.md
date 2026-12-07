@@ -47,8 +47,8 @@ If Deliver to isn't Israel, the extension shows only one small, dismissible hint
 
 ## Install
 
-1. **addons.mozilla.org** — *coming soon* (link will be added here once the listing is approved).
-   This is the recommended option for regular Firefox.
+1. **[addons.mozilla.org](https://addons.mozilla.org/firefox/addon/israel-free-shipping-checker-f/)** — the
+   recommended option for regular Firefox (pending Mozilla's review; the link works once it's approved).
 2. **Firefox / Zen / other Firefox forks: `.xpi` from [GitHub Releases](../../releases/latest).** Download the `.xpi` and open it
    in the browser (or drag it onto `about:addons`). Release builds that aren't signed by Mozilla require
    setting `xpinstall.signatures.required` to `false` in `about:config`. That works in **Zen, Firefox

@@ -36,6 +36,15 @@ jobs:
           # branch, so we pin to the tag explicitly.
           ref: ${{ inputs.tag_name || github.ref }}
 
+      # Helper scripts come from the workflow's own commit, so older tags
+      # (which may predate them) can still be published.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .ci
+          sparse-checkout: scripts/amo.py
+          sparse-checkout-cone-mode: false
+
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
@@ -81,7 +90,7 @@ jobs:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
-          VID=$(python3 scripts/amo.py version-id "${TAG#v}")
+          VID=$(python3 .ci/scripts/amo.py version-id "${TAG#v}")
           {
             echo "## AMO Submission"
             echo

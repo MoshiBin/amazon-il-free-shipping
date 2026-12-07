@@ -20,7 +20,7 @@ jobs:
       tag_name: ${{ steps.tag.outputs.tag_name }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Validate version format
         env:

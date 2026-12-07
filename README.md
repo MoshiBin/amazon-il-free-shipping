@@ -108,13 +108,21 @@ Layout of `extension/src/` (loaded in this order as content scripts):
 | `ui.js` | badges, summary, legend, hint (DOM built with `createElement` only) |
 | `main.js` | wiring, MutationObserver, navigation handling |
 
-### Publishing to AMO
+### Releasing
 
-Create API credentials at <https://addons.mozilla.org/developers/addon/api/key/>, then:
+GitHub Actions does the work (`.github/workflows/`); the repo needs the secrets `AMO_JWT_ISSUER` and
+`AMO_JWT_SECRET` (API credentials from <https://addons.mozilla.org/developers/addon/api/key/>).
 
-```
-npx web-ext sign --source-dir extension --channel=listed --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
-```
+| workflow | trigger | what it does |
+|---|---|---|
+| Build & Lint | push / PR to `main` | tests, `web-ext lint --warnings-as-errors`, build zip artifact |
+| Tag & Release | manual, takes `version` + notes | bumps the version, tags, creates the GitHub release, then runs Publish to AMO |
+| Publish to AMO | release published / manual / called | builds that tag and submits it to AMO (listed) for review; the job summary prints the AMO version ID |
+| Attach signed XPI | manual, takes tag + AMO version ID | after Mozilla approves, downloads the signed `.xpi` and attaches it to the release |
+| Sign (unlisted) | manual | gets an instantly signed `.xpi` (no review) as a workflow artifact, for personal installs |
+
+Typical release: run **Tag & Release** (`gh workflow run tag-release.yml -f version=1.2.3`), wait for
+Mozilla's review, then run the `attach-xpi` command from the Publish job's summary.
 
 ## License
 

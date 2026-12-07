@@ -1,0 +1,97 @@
+name: Publish to AMO
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "The release tag to publish (e.g. v1.2.3)"
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag_name:
+        description: "The release tag (e.g. v1.2.3)"
+        required: true
+        type: string
+    secrets:
+      AMO_JWT_ISSUER:
+        required: true
+      AMO_JWT_SECRET:
+        required: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # needed to upload release assets
+    env:
+      TAG: ${{ inputs.tag_name || github.ref_name }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # When called via workflow_call the default ref is the caller's
+          # branch, so we pin to the tag explicitly.
+          ref: ${{ inputs.tag_name || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync version from tag
+        run: |
+          VERSION="${TAG#v}"
+          jq --arg v "$VERSION" '.version = $v' extension/manifest.json > m.tmp && mv m.tmp extension/manifest.json
+          echo "Version set to $VERSION"
+
+      - name: Build extension
+        run: npm run build
+
+      - name: Submit to AMO
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          echo '{"version":{"license":"MIT"},"categories":{"firefox":["shopping"],"android":["shopping"]}}' > /tmp/amo-metadata.json
+          npx web-ext sign \
+            --source-dir extension \
+            --api-key="$AMO_JWT_ISSUER" \
+            --api-secret="$AMO_JWT_SECRET" \
+            --channel=listed \
+            --amo-metadata=/tmp/amo-metadata.json \
+            --approval-timeout=0 \
+            --no-config-discovery
+        # --approval-timeout=0 means: submit and exit immediately without
+        # waiting for Mozilla's human review. The version will appear in
+        # the review queue at addons.mozilla.org/developers.
+
+      - name: Upload zip to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          files: web-ext-artifacts/*.zip
+
+      - name: Print AMO version ID for XPI attachment
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          VID=$(python3 scripts/amo.py version-id "${TAG#v}")
+          {
+            echo "## AMO Submission"
+            echo
+            echo "Version **${TAG#v}** submitted for review."
+            echo
+            echo "**AMO version ID:** \`$VID\`"
+            echo
+            echo "Once approved, attach the signed XPI to the release by running:"
+            echo
+            echo '```'
+            echo "gh workflow run attach-xpi.yml --field tag_name=$TAG --field amo_version_id=$VID"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

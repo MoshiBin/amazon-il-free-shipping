@@ -1,0 +1,42 @@
+name: Attach signed XPI to release
+
+# Run this manually once AMO has approved the version under review.
+# The AMO version ID is printed in the publish-amo job summary.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "GitHub release tag (e.g. v1.0.1)"
+        required: true
+        type: string
+      amo_version_id:
+        description: "AMO numeric version ID (shown in publish-amo job summary)"
+        required: true
+        type: string
+
+jobs:
+  attach-xpi:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.inputs.tag_name }}
+      XPI: amazon_il_free_shipping-${{ github.event.inputs.tag_name }}.xpi
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download signed XPI from AMO
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+          AMO_VERSION_ID: ${{ github.event.inputs.amo_version_id }}
+        run: python3 scripts/amo.py download "$AMO_VERSION_ID" "$XPI"
+
+      - name: Upload XPI to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$TAG" "$XPI" --repo "${{ github.repository }}" --clobber
+          echo "XPI attached to release $TAG"

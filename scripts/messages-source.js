@@ -1,0 +1,132 @@
+"use strict";
+// Source of truth for _locales/*/messages.json. Run `npm run locales` after editing.
+// Placeholders: $1, $2, ... are given human-readable names in the generated files.
+
+module.exports = {
+  extName: {
+    names: [],
+    description: "Extension name (AMO listing and about:addons).",
+    en: "Israel Free Shipping Checker for Amazon.com",
+    he: "בודק משלוח חינם לישראל ל-Amazon.com",
+  },
+  extDescription: {
+    names: [],
+    description: "Extension description.",
+    en: "Marks which color/size variants on Amazon.com product pages ship free to Israel. Unofficial; not affiliated with Amazon.",
+    he: "מסמן אילו גרסאות (צבע, מידה ועוד) של מוצרים ב-Amazon.com נשלחות לישראל בחינם. לא רשמי ולא קשור לאמזון.",
+  },
+  stateFree: { names: [], description: "Indicator: this option ships free.", en: "Ships free to Israel", he: "משלוח חינם לישראל" },
+  statePaid: { names: [], description: "Indicator: paid shipping.", en: "Paid shipping to Israel", he: "משלוח בתשלום לישראל" },
+  stateUnshippable: { names: [], description: "Indicator: can't ship.", en: "Can't be shipped to Israel", he: "לא נשלח לישראל" },
+  stateUnknown: { names: [], description: "Indicator: lookup failed.", en: "Couldn't check shipping", he: "לא הצלחנו לבדוק משלוח" },
+  statePending: { names: [], description: "Indicator: lookup in progress.", en: "Checking shipping…", he: "בודק משלוח…" },
+  tipFreeWithCondition: {
+    names: ["condition"],
+    description: "Tooltip; $1 is Amazon's own condition text, e.g. 'on eligible orders over ILS 161.83'.",
+    en: "Ships free to Israel — $1",
+    he: "משלוח חינם לישראל — $1",
+  },
+  tipPaidWithPrice: {
+    names: ["price"],
+    description: "Tooltip; $1 is the shipping price, e.g. 'ILS 62.06'.",
+    en: "Paid shipping to Israel ($1)",
+    he: "משלוח בתשלום לישראל ($1)",
+  },
+  tipPartialExact: {
+    names: ["free", "total"],
+    description: "Tooltip for a half mark when the exact combination is not free.",
+    en: "Not free with your current selection, but $1 of $2 combinations with this option ship free",
+    he: "לא חינם בבחירה הנוכחית, אבל $1 מתוך $2 שילובים עם אפשרות זו נשלחים חינם",
+  },
+  tipPartialAggregate: {
+    names: ["free", "total"],
+    description: "Tooltip for a half mark when no exact combination applies.",
+    en: "$1 of $2 combinations with this option ship free to Israel",
+    he: "$1 מתוך $2 שילובים עם אפשרות זו נשלחים לישראל בחינם",
+  },
+  legend_free: { names: [], description: "Legend row.", en: "Ships free to Israel", he: "משלוח חינם לישראל" },
+  legend_partial: {
+    names: [],
+    description: "Legend row.",
+    en: "Free only in some other combinations (e.g. another size)",
+    he: "חינם רק בחלק מהשילובים האחרים (למשל מידה אחרת)",
+  },
+  legend_paid: { names: [], description: "Legend row.", en: "Paid shipping to Israel", he: "משלוח בתשלום לישראל" },
+  legend_unshippable: { names: [], description: "Legend row.", en: "Can't be shipped to Israel", he: "לא נשלח לישראל" },
+  legend_unknown: { names: [], description: "Legend row.", en: "Couldn't check", he: "לא הצלחנו לבדוק" },
+  legend_pending: { names: [], description: "Legend row.", en: "Checking…", he: "בודק…" },
+  legendToggle: { names: [], description: "Help button label.", en: "What do the marks mean?", he: "מה המשמעות של הסימונים?" },
+  legendNote: {
+    names: [],
+    description: "Disclaimer under the legend.",
+    en: "Based on Amazon's delivery message for each variant; an estimate only — confirm at checkout.",
+    he: "לפי הודעת המשלוח של אמזון לכל גרסה; הערכה בלבד — יש לוודא בקופה.",
+  },
+  summaryOverall: {
+    names: ["free", "total"],
+    description: "Summary headline for multi-dimension products.",
+    en: "$1 of $2 variants ship free to Israel",
+    he: "$1 מתוך $2 גרסאות נשלחות לישראל בחינם",
+  },
+  summaryDimension: {
+    names: ["free", "total", "label"],
+    description: "Summary headline for single-dimension products; $3 is Amazon's dimension label, e.g. 'Color'.",
+    en: "$1 of $2 $3 options ship free to Israel",
+    he: "$1 מתוך $2 אפשרויות $3 נשלחות לישראל בחינם",
+  },
+  subSelection: {
+    names: ["list"],
+    description: "Second summary line; $1 is a list built from dimCount.",
+    en: "Free with your current selection: $1",
+    he: "חינם בבחירה הנוכחית: $1",
+  },
+  dimCount: {
+    names: ["label", "free", "total"],
+    description: "One entry of subSelection, e.g. 'Color 5 of 13'.",
+    en: "$1 $2 of $3",
+    he: "$1 $2 מתוך $3",
+  },
+  statusProgress: {
+    names: ["done", "total"],
+    description: "Progress while looking up variants.",
+    en: "Checking $1 of $2…",
+    he: "נבדקו $1 מתוך $2…",
+  },
+  statusPaused: {
+    names: [],
+    description: "Amazon throttled us; waiting before retrying.",
+    en: "Amazon asked us to slow down — retrying shortly…",
+    he: "אמזון ביקשה להאט — ננסה שוב בעוד רגע…",
+  },
+  statusGaveUp: {
+    names: [],
+    description: "Gave up after repeated throttling.",
+    en: "Stopped checking because Amazon is limiting requests. Reload later to retry.",
+    he: "הבדיקה נעצרה כי אמזון מגבילה בקשות. אפשר לרענן מאוחר יותר.",
+  },
+  statusWrongDestination: {
+    names: [],
+    description: "Amazon answered for a different delivery country.",
+    en: "Your Amazon delivery location changed — reload the page.",
+    he: "מיקום המשלוח באמזון השתנה — רעננו את הדף.",
+  },
+  countUnshippable: {
+    names: ["count"],
+    description: "Count of variants that can't ship.",
+    en: "$1 can't ship to Israel",
+    he: "$1 לא נשלחים לישראל",
+  },
+  countUnknown: {
+    names: ["count"],
+    description: "Count of variants whose lookup failed.",
+    en: "$1 couldn't be checked",
+    he: "$1 לא נבדקו",
+  },
+  hintNotTarget: {
+    names: [],
+    description: "Shown once near the picker when the delivery location isn't Israel.",
+    en: "Free-shipping-to-Israel marks appear when Amazon's “Deliver to” is set to Israel.",
+    he: "סימוני משלוח חינם לישראל יופיעו כשה-“Deliver to” באמזון מוגדר לישראל.",
+  },
+  hintDismiss: { names: [], description: "Close button for the hint.", en: "Dismiss", he: "סגירה" },
+};

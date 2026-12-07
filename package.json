@@ -1,0 +1,20 @@
+{
+  "name": "amazon-il-free-shipping",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox extension: shows which Amazon.com product variants ship free to Israel.",
+  "license": "MIT",
+  "author": "MoshiBin",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "lint": "web-ext lint --source-dir extension",
+    "build": "web-ext build --source-dir extension --artifacts-dir web-ext-artifacts --overwrite-dest",
+    "start": "web-ext run --source-dir extension --start-url https://www.amazon.com/",
+    "icons": "node scripts/render-icons.js && node scripts/render-marks.js",
+    "locales": "node scripts/build-locales.js"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.15",
+    "web-ext": "^10.9.0"
+  }
+}

@@ -1,0 +1,238 @@
+/* Amazon → Israel free shipping indicators. Every selector is namespaced with "ilfs-". */
+
+.ilfs-summary,
+.ilfs-hint,
+.ilfs-badge {
+  --ilfs-green: #067d62;
+  --ilfs-red: #b12704;
+  --ilfs-ink: #0f1111;
+  --ilfs-muted: #565959;
+  --ilfs-faint: #b9bcbc;
+  --ilfs-line: #d5d9d9;
+  --ilfs-paper: #ffffff;
+  --ilfs-tint: #f3f9f7;
+  --ilfs-focus: #007185;
+}
+
+/* ---------- badges on swatches ---------- */
+
+/* Positioning context only; adds no offset, so Amazon's layout doesn't move. */
+.ilfs-host {
+  position: relative;
+}
+
+.ilfs-badge {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  z-index: 3;
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--ilfs-paper);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 17, 17, 0.25);
+  pointer-events: none;
+  line-height: 0;
+}
+
+.ilfs-host--text > .ilfs-badge {
+  width: 13px;
+  height: 13px;
+  inset-block-start: -5px;
+  inset-inline-end: -5px;
+}
+
+.ilfs-badge--inline {
+  position: static;
+  display: inline-block;
+  flex: none;
+  box-shadow: none;
+  vertical-align: middle;
+}
+
+.ilfs-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ilfs-icon circle,
+.ilfs-icon path {
+  vector-effect: non-scaling-stroke;
+}
+
+.ilfs-i-fill-free { fill: var(--ilfs-green); }
+.ilfs-i-fill-bad { fill: var(--ilfs-red); }
+.ilfs-i-dot-muted { fill: var(--ilfs-muted); }
+.ilfs-i-ring-free { fill: var(--ilfs-paper); stroke: var(--ilfs-green); stroke-width: 1.6; }
+.ilfs-i-ring-muted { fill: var(--ilfs-paper); stroke: var(--ilfs-muted); stroke-width: 1.6; }
+.ilfs-i-ring-faint { fill: var(--ilfs-paper); stroke: var(--ilfs-faint); stroke-width: 1.6; }
+.ilfs-i-stroke-light,
+.ilfs-i-stroke-muted,
+.ilfs-i-arc {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ilfs-i-stroke-light { stroke: var(--ilfs-paper); }
+.ilfs-i-stroke-muted { stroke: var(--ilfs-muted); }
+.ilfs-i-thin { stroke-width: 1.5; }
+.ilfs-i-arc { stroke: var(--ilfs-focus); stroke-width: 1.8; }
+
+.ilfs-icon--pending {
+  animation: ilfs-spin 1s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes ilfs-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilfs-icon--pending { animation: none; }
+}
+
+/* Visually hidden text for screen readers. */
+.ilfs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- summary box ---------- */
+
+.ilfs-summary {
+  box-sizing: border-box;
+  margin-block: 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--ilfs-line);
+  border-radius: 8px;
+  background: var(--ilfs-tint);
+  color: var(--ilfs-ink);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: start;
+}
+
+.ilfs-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ilfs-summary-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.ilfs-summary-sub {
+  margin-block-start: 2px;
+  padding-inline-start: 21px;
+  color: var(--ilfs-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ilfs-summary-sub[hidden],
+.ilfs-legend[hidden] {
+  display: none;
+}
+
+.ilfs-help,
+.ilfs-hint-close {
+  flex: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ilfs-line);
+  border-radius: 50%;
+  background: var(--ilfs-paper);
+  color: var(--ilfs-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ilfs-help {
+  width: 18px;
+  height: 18px;
+}
+
+.ilfs-help:hover,
+.ilfs-hint-close:hover {
+  border-color: var(--ilfs-muted);
+  color: var(--ilfs-ink);
+}
+
+.ilfs-help:focus-visible,
+.ilfs-hint-close:focus-visible {
+  outline: 2px solid var(--ilfs-focus);
+  outline-offset: 1px;
+}
+
+.ilfs-legend {
+  margin-block-start: 6px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--ilfs-line);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ilfs-legend-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ilfs-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 3px;
+  padding: 0;
+  list-style: none;
+}
+
+.ilfs-legend-note {
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--ilfs-muted);
+}
+
+/* ---------- hint when the delivery location isn't Israel ---------- */
+
+.ilfs-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block: 0 6px;
+  color: var(--ilfs-muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: start;
+}
+
+.ilfs-hint-text {
+  flex: 0 1 auto;
+}
+
+.ilfs-hint-close {
+  width: 16px;
+  height: 16px;
+  line-height: 14px;
+}

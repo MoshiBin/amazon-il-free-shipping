@@ -1,0 +1,205 @@
+{
+  "extName": {
+    "message": "בודק משלוח חינם לישראל ל-Amazon.com",
+    "description": "Extension name (AMO listing and about:addons)."
+  },
+  "extDescription": {
+    "message": "מסמן אילו גרסאות (צבע, מידה ועוד) של מוצרים ב-Amazon.com נשלחות לישראל בחינם. לא רשמי ולא קשור לאמזון.",
+    "description": "Extension description."
+  },
+  "stateFree": {
+    "message": "משלוח חינם לישראל",
+    "description": "Indicator: this option ships free."
+  },
+  "statePaid": {
+    "message": "משלוח בתשלום לישראל",
+    "description": "Indicator: paid shipping."
+  },
+  "stateUnshippable": {
+    "message": "לא נשלח לישראל",
+    "description": "Indicator: can't ship."
+  },
+  "stateUnknown": {
+    "message": "לא הצלחנו לבדוק משלוח",
+    "description": "Indicator: lookup failed."
+  },
+  "statePending": {
+    "message": "בודק משלוח…",
+    "description": "Indicator: lookup in progress."
+  },
+  "tipFreeWithCondition": {
+    "message": "משלוח חינם לישראל — $CONDITION$",
+    "description": "Tooltip; $1 is Amazon's own condition text, e.g. 'on eligible orders over ILS 161.83'.",
+    "placeholders": {
+      "condition": {
+        "content": "$1"
+      }
+    }
+  },
+  "tipPaidWithPrice": {
+    "message": "משלוח בתשלום לישראל ($PRICE$)",
+    "description": "Tooltip; $1 is the shipping price, e.g. 'ILS 62.06'.",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      }
+    }
+  },
+  "tipPartialExact": {
+    "message": "לא חינם בבחירה הנוכחית, אבל $FREE$ מתוך $TOTAL$ שילובים עם אפשרות זו נשלחים חינם",
+    "description": "Tooltip for a half mark when the exact combination is not free.",
+    "placeholders": {
+      "free": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tipPartialAggregate": {
+    "message": "$FREE$ מתוך $TOTAL$ שילובים עם אפשרות זו נשלחים לישראל בחינם",
+    "description": "Tooltip for a half mark when no exact combination applies.",
+    "placeholders": {
+      "free": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "legend_free": {
+    "message": "משלוח חינם לישראל",
+    "description": "Legend row."
+  },
+  "legend_partial": {
+    "message": "חינם רק בחלק מהשילובים האחרים (למשל מידה אחרת)",
+    "description": "Legend row."
+  },
+  "legend_paid": {
+    "message": "משלוח בתשלום לישראל",
+    "description": "Legend row."
+  },
+  "legend_unshippable": {
+    "message": "לא נשלח לישראל",
+    "description": "Legend row."
+  },
+  "legend_unknown": {
+    "message": "לא הצלחנו לבדוק",
+    "description": "Legend row."
+  },
+  "legend_pending": {
+    "message": "בודק…",
+    "description": "Legend row."
+  },
+  "legendToggle": {
+    "message": "מה המשמעות של הסימונים?",
+    "description": "Help button label."
+  },
+  "legendNote": {
+    "message": "לפי הודעת המשלוח של אמזון לכל גרסה; הערכה בלבד — יש לוודא בקופה.",
+    "description": "Disclaimer under the legend."
+  },
+  "summaryOverall": {
+    "message": "$FREE$ מתוך $TOTAL$ גרסאות נשלחות לישראל בחינם",
+    "description": "Summary headline for multi-dimension products.",
+    "placeholders": {
+      "free": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryDimension": {
+    "message": "$FREE$ מתוך $TOTAL$ אפשרויות $LABEL$ נשלחות לישראל בחינם",
+    "description": "Summary headline for single-dimension products; $3 is Amazon's dimension label, e.g. 'Color'.",
+    "placeholders": {
+      "free": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      },
+      "label": {
+        "content": "$3"
+      }
+    }
+  },
+  "subSelection": {
+    "message": "חינם בבחירה הנוכחית: $LIST$",
+    "description": "Second summary line; $1 is a list built from dimCount.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "dimCount": {
+    "message": "$LABEL$ $FREE$ מתוך $TOTAL$",
+    "description": "One entry of subSelection, e.g. 'Color 5 of 13'.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusProgress": {
+    "message": "נבדקו $DONE$ מתוך $TOTAL$…",
+    "description": "Progress while looking up variants.",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "אמזון ביקשה להאט — ננסה שוב בעוד רגע…",
+    "description": "Amazon throttled us; waiting before retrying."
+  },
+  "statusGaveUp": {
+    "message": "הבדיקה נעצרה כי אמזון מגבילה בקשות. אפשר לרענן מאוחר יותר.",
+    "description": "Gave up after repeated throttling."
+  },
+  "statusWrongDestination": {
+    "message": "מיקום המשלוח באמזון השתנה — רעננו את הדף.",
+    "description": "Amazon answered for a different delivery country."
+  },
+  "countUnshippable": {
+    "message": "$COUNT$ לא נשלחים לישראל",
+    "description": "Count of variants that can't ship.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countUnknown": {
+    "message": "$COUNT$ לא נבדקו",
+    "description": "Count of variants whose lookup failed.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintNotTarget": {
+    "message": "סימוני משלוח חינם לישראל יופיעו כשה-“Deliver to” באמזון מוגדר לישראל.",
+    "description": "Shown once near the picker when the delivery location isn't Israel."
+  },
+  "hintDismiss": {
+    "message": "סגירה",
+    "description": "Close button for the hint."
+  }
+}

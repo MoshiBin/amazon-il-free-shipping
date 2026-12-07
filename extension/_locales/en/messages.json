@@ -1,0 +1,205 @@
+{
+  "extName": {
+    "message": "Israel Free Shipping Checker for Amazon.com",
+    "description": "Extension name (AMO listing and about:addons)."
+  },
+  "extDescription": {
+    "message": "Marks which color/size variants on Amazon.com product pages ship free to Israel. Unofficial; not affiliated with Amazon.",
+    "description": "Extension description."
+  },
+  "stateFree": {
+    "message": "Ships free to Israel",
+    "description": "Indicator: this option ships free."
+  },
+  "statePaid": {
+    "message": "Paid shipping to Israel",
+    "description": "Indicator: paid shipping."
+  },
+  "stateUnshippable": {
+    "message": "Can't be shipped to Israel",
+    "description": "Indicator: can't ship."
+  },
+  "stateUnknown": {
+    "message": "Couldn't check shipping",
+    "description": "Indicator: lookup failed."
+  },
+  "statePending": {
+    "message": "Checking shipping…",
+    "description": "Indicator: lookup in progress."
+  },
+  "tipFreeWithCondition": {
+    "message": "Ships free to Israel — $CONDITION$",
+    "description": "Tooltip; $1 is Amazon's own condition text, e.g. 'on eligible orders over ILS 161.83'.",
+    "placeholders": {
+      "condition": {
+        "content": "$1"
+      }
+    }
+  },
+  "tipPaidWithPrice": {
+    "message": "Paid shipping to Israel ($PRICE$)",
+    "description": "Tooltip; $1 is the shipping price, e.g. 'ILS 62.06'.",
+    "placeholders": {
+      "price": {
+        "content": "$1"
+      }
+    }
+  },
+  "tipPartialExact": {
+    "message": "Not free with your current selection, but $FREE$ of $TOTAL$ combinations with this option ship free",
+    "description": "Tooltip for a half mark when the exact combination is not free.",
+    "placeholders": {
+      "free": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "tipPartialAggregate": {
+    "message": "$FREE$ of $TOTAL$ combinations with this option ship free to Israel",
+    "description": "Tooltip for a half mark when no exact combination applies.",
+    "placeholders": {
+      "free": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "legend_free": {
+    "message": "Ships free to Israel",
+    "description": "Legend row."
+  },
+  "legend_partial": {
+    "message": "Free only in some other combinations (e.g. another size)",
+    "description": "Legend row."
+  },
+  "legend_paid": {
+    "message": "Paid shipping to Israel",
+    "description": "Legend row."
+  },
+  "legend_unshippable": {
+    "message": "Can't be shipped to Israel",
+    "description": "Legend row."
+  },
+  "legend_unknown": {
+    "message": "Couldn't check",
+    "description": "Legend row."
+  },
+  "legend_pending": {
+    "message": "Checking…",
+    "description": "Legend row."
+  },
+  "legendToggle": {
+    "message": "What do the marks mean?",
+    "description": "Help button label."
+  },
+  "legendNote": {
+    "message": "Based on Amazon's delivery message for each variant; an estimate only — confirm at checkout.",
+    "description": "Disclaimer under the legend."
+  },
+  "summaryOverall": {
+    "message": "$FREE$ of $TOTAL$ variants ship free to Israel",
+    "description": "Summary headline for multi-dimension products.",
+    "placeholders": {
+      "free": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryDimension": {
+    "message": "$FREE$ of $TOTAL$ $LABEL$ options ship free to Israel",
+    "description": "Summary headline for single-dimension products; $3 is Amazon's dimension label, e.g. 'Color'.",
+    "placeholders": {
+      "free": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      },
+      "label": {
+        "content": "$3"
+      }
+    }
+  },
+  "subSelection": {
+    "message": "Free with your current selection: $LIST$",
+    "description": "Second summary line; $1 is a list built from dimCount.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "dimCount": {
+    "message": "$LABEL$ $FREE$ of $TOTAL$",
+    "description": "One entry of subSelection, e.g. 'Color 5 of 13'.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      },
+      "free": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "statusProgress": {
+    "message": "Checking $DONE$ of $TOTAL$…",
+    "description": "Progress while looking up variants.",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusPaused": {
+    "message": "Amazon asked us to slow down — retrying shortly…",
+    "description": "Amazon throttled us; waiting before retrying."
+  },
+  "statusGaveUp": {
+    "message": "Stopped checking because Amazon is limiting requests. Reload later to retry.",
+    "description": "Gave up after repeated throttling."
+  },
+  "statusWrongDestination": {
+    "message": "Your Amazon delivery location changed — reload the page.",
+    "description": "Amazon answered for a different delivery country."
+  },
+  "countUnshippable": {
+    "message": "$COUNT$ can't ship to Israel",
+    "description": "Count of variants that can't ship.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countUnknown": {
+    "message": "$COUNT$ couldn't be checked",
+    "description": "Count of variants whose lookup failed.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hintNotTarget": {
+    "message": "Free-shipping-to-Israel marks appear when Amazon's “Deliver to” is set to Israel.",
+    "description": "Shown once near the picker when the delivery location isn't Israel."
+  },
+  "hintDismiss": {
+    "message": "Dismiss",
+    "description": "Close button for the hint."
+  }
+}
